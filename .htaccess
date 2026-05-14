@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Allow direct access to existing files in the root
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# Redirect to public folder
+RewriteRule ^$ public/index.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^((?!public/).*)$ public/$1 [L]
